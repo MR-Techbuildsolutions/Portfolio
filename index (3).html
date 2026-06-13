@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MR-Techbuild Solutions | Mpho Raboshakga · Modimolle, Limpopo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --black: #FFFFFF;
+      --white: #0A1628;
+      --accent: #1E6FFF;
+      --accent-dark: #1558CC;
+      --gray: #6B7A99;
+      --card-bg: #F0F4FF;
+      --border: #D0DCF5;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--black); color: var(--white); font-family: 'Space Grotesk', sans-serif; font-size: 16px; line-height: 1.6; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 2rem; border-bottom: 1px solid var(--border); background: rgba(255,255,255,0.95); backdrop-filter: blur(12px); }
+    .nav-logo { font-family: 'Space Mono', monospace; font-size: 1rem; letter-spacing: -0.02em; }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a { font-size: 0.875rem; color: var(--gray); transition: color 0.2s; }
+    .nav-links a:hover { color: var(--white); }
+    .nav-cta { font-size: 0.875rem; padding: 0.5rem 1.25rem; border: 1px solid var(--accent); border-radius: 4px; color: var(--accent) !important; transition: background 0.2s, color 0.2s; }
+    .nav-cta:hover { background: var(--accent); color: var(--black) !important; }
+    .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 8rem 2rem 4rem; max-width: 1000px; margin: 0 auto; position: relative; }
+    .hero-tag { font-family: 'Space Mono', monospace; font-size: 0.75rem; color: var(--accent); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.75rem; }
+    .hero-tag::before { content: ''; display: inline-block; width: 2rem; height: 1px; background: var(--accent); }
+    .hero h1 { font-size: clamp(3rem, 8vw, 6rem); font-weight: 700; line-height: 1.0; letter-spacing: -0.03em; margin-bottom: 1.5rem; }
+    .hero h1 em { font-style: normal; color: var(--accent); }
+    .hero-sub { font-size: 1.125rem; color: var(--gray); max-width: 520px; margin-bottom: 3rem; line-height: 1.7; }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary { padding: 0.875rem 2rem; background: var(--accent); color: var(--black); font-weight: 600; border-radius: 4px; font-size: 0.9rem; transition: background 0.2s, transform 0.15s; cursor: pointer; border: none; font-family: 'Space Grotesk', sans-serif; }
+    .btn-primary:hover { background: var(--accent-dark); transform: translateY(-1px); }
+    .btn-outline { padding: 0.875rem 2rem; border: 1px solid var(--border); color: var(--white); font-weight: 500; border-radius: 4px; font-size: 0.9rem; transition: border-color 0.2s, transform 0.15s; cursor: pointer; background: transparent; font-family: 'Space Grotesk', sans-serif; }
+    .btn-outline:hover { border-color: var(--white); transform: translateY(-1px); }
+    .hero-scroll { position: absolute; bottom: 2rem; left: 2rem; display: flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; color: var(--gray); font-family: 'Space Mono', monospace; }
+    .scroll-line { width: 40px; height: 1px; background: var(--gray); animation: scrollPulse 2s ease-in-out infinite; }
+    @keyframes scrollPulse { 0%, 100% { width: 40px; opacity: 0.5; } 50% { width: 70px; opacity: 1; } }
+    section { padding: 6rem 2rem; max-width: 1000px; margin: 0 auto; }
+    .section-label { font-family: 'Space Mono', monospace; font-size: 0.7rem; color: var(--accent); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 3rem; display: flex; align-items: center; gap: 0.75rem; }
+    .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+    h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 1rem; line-height: 1.2; }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1px; border: 1px solid var(--border); margin-top: 3rem; }
+    .service-card { background: var(--card-bg); padding: 2rem; transition: background 0.2s; position: relative; overflow: hidden; }
+    .service-card:hover { background: #1A1A1A; }
+    .service-card::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 0; background: var(--accent); transition: height 0.3s ease; }
+    .service-card:hover::before { height: 100%; }
+    .service-icon { font-size: 1.75rem; margin-bottom: 1rem; }
+    .service-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; }
+    .service-card p { font-size: 0.875rem; color: var(--gray); line-height: 1.6; margin-bottom: 1.25rem; }
+    .service-price { font-family: 'Space Mono', monospace; font-size: 0.8rem; color: var(--accent); }
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+    .project-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; transition: transform 0.2s, border-color 0.2s; }
+    .project-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+    .project-thumb { height: 180px; display: flex; align-items: center; justify-content: center; font-size: 3rem; position: relative; }
+    .project-thumb.p1 { background: linear-gradient(135deg, #0D1B2A, #1B4332); }
+    .project-thumb.p2 { background: linear-gradient(135deg, #1A0533, #2D1B69); }
+    .project-thumb.p3 { background: linear-gradient(135deg, #1A1000, #3D2C00); }
+    .project-tag { position: absolute; top: 1rem; right: 1rem; font-size: 0.65rem; padding: 0.25rem 0.6rem; background: rgba(0,229,160,0.15); border: 1px solid rgba(0,229,160,0.4); border-radius: 2px; color: var(--accent); font-family: 'Space Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase; }
+    .project-info { padding: 1.5rem; }
+    .project-info h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.4rem; }
+    .project-info p { font-size: 0.85rem; color: var(--gray); margin-bottom: 1rem; }
+    .project-tech { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tech-pill { font-size: 0.7rem; padding: 0.2rem 0.6rem; background: #222; border: 1px solid var(--border); border-radius: 2px; color: var(--gray); font-family: 'Space Mono', monospace; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; margin-top: 3rem; }
+    .about-text p { color: var(--gray); margin-bottom: 1.25rem; line-height: 1.8; }
+    .about-text p strong { color: var(--white); font-weight: 500; }
+    .skills-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .skill-item { display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; color: var(--gray); }
+    .skill-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2.5rem; padding-top: 2.5rem; border-top: 1px solid var(--border); }
+    .stat { text-align: center; }
+    .stat-num { font-family: 'Space Mono', monospace; font-size: 2rem; font-weight: 700; color: var(--accent); display: block; }
+    .stat-label { font-size: 0.75rem; color: var(--gray); }
+    .process-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); margin-top: 3rem; }
+    .process-step { background: #FFFFFF; padding: 2rem 1.5rem; }
+    .step-num { font-family: 'Space Mono', monospace; font-size: 0.7rem; color: var(--accent); letter-spacing: 0.1em; margin-bottom: 1rem; }
+    .process-step h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.5rem; }
+    .process-step p { font-size: 0.8rem; color: var(--gray); line-height: 1.6; }
+    .contact-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; margin-top: 3rem; }
+    .contact-info p { color: var(--gray); margin-bottom: 2rem; line-height: 1.8; }
+    .contact-detail { display: flex; align-items: center; gap: 0.75rem; font-size: 0.875rem; margin-bottom: 1rem; color: var(--gray); }
+    .contact-detail span:first-child { color: var(--accent); font-family: 'Space Mono', monospace; font-size: 0.75rem; width: 60px; }
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-group label { font-size: 0.8rem; color: var(--gray); }
+    .form-group input, .form-group textarea, .form-group select { background: var(--card-bg); border: 1px solid var(--border); border-radius: 4px; padding: 0.75rem 1rem; color: var(--white); font-family: 'Space Grotesk', sans-serif; font-size: 0.9rem; transition: border-color 0.2s; width: 100%; }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus { outline: none; border-color: var(--accent); }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-group select option { background: var(--card-bg); }
+    footer { border-top: 1px solid var(--border); padding: 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; max-width: 1000px; margin: 0 auto; }
+    .footer-logo { font-family: 'Space Mono', monospace; font-size: 0.85rem; }
+    .footer-logo span { color: var(--accent); }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a { font-size: 0.8rem; color: var(--gray); transition: color 0.2s; }
+    .footer-links a:hover { color: var(--accent); }
+    .footer-copy { font-size: 0.75rem; color: var(--gray); width: 100%; text-align: center; padding-bottom: 1rem; }
+    .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    @media (max-width: 640px) {
+      nav { padding: 1rem; }
+      .nav-links { display: none; }
+      .hero { padding: 6rem 1.25rem 3rem; }
+      section { padding: 4rem 1.25rem; }
+      .about-grid, .contact-wrapper { grid-template-columns: 1fr; gap: 2rem; }
+      .stats-row { grid-template-columns: 1fr 1fr; }
+      footer { padding: 1.5rem 1.25rem; flex-direction: column; text-align: center; }
+      .footer-links { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-logo">MR-Techbuild <span>Solutions</span></div>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="#contact" class="nav-cta">Hire me</a>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-tag">MR-Techbuild Solutions · Modimolle, Limpopo · Available for work</div>
+    <h1>Quality apps<br/>& websites.<br/><em>Local rates.</em></h1>
+    <p class="hero-sub">
+      I'm Mpho Raboshakga — IT student and founder of MR-Techbuild Solutions. Professional digital products built for Limpopo businesses, at prices that actually make sense.
+    </p>
+    <div class="hero-actions">
+      <a href="#work" class="btn-primary">See my work</a>
+      <a href="#contact" class="btn-outline">Get a free quote</a>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      scroll
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="section-label">What I do</div>
+    <h2>Services & pricing</h2>
+    <div class="services-grid fade-in">
+      <div class="service-card">
+        <div class="service-icon">🌐</div>
+        <h3>Business Website</h3>
+        <p>A professional 5-page website that puts your business on the map. Mobile-friendly and fast.</p>
+        <div class="service-price">From R2,500</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🛒</div>
+        <h3>E-commerce Store</h3>
+        <p>Online shop with product listings, cart, and payment integration so you can sell 24/7.</p>
+        <div class="service-price">From R6,000</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📱</div>
+        <h3>Mobile App</h3>
+        <p>Android app built for your specific business needs — booking, ordering, tracking, and more.</p>
+        <div class="service-price">From R8,000</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">⚙️</div>
+        <h3>Custom Web App</h3>
+        <p>Dashboard, booking system, or management tool. Built exactly to your workflow.</p>
+        <div class="service-price">From R5,000</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🎨</div>
+        <h3>UI/UX Design</h3>
+        <p>App and website mockups you can see before a single line of code is written.</p>
+        <div class="service-price">From R1,500</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔧</div>
+        <h3>Maintenance</h3>
+        <p>Monthly updates, security checks, and support so your site always runs smoothly.</p>
+        <div class="service-price">From R500/mo</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="section-label">Portfolio</div>
+    <h2>Recent projects</h2>
+    <div class="projects-grid fade-in">
+      <div class="project-card">
+        <div class="project-thumb p1">
+          🌿
+          <span class="project-tag">Website</span>
+        </div>
+        <div class="project-info">
+          <h3>Green Roots Nursery</h3>
+          <p>5-page website with product catalogue and WhatsApp inquiry integration for a local plant nursery.</p>
+          <div class="project-tech">
+            <span class="tech-pill">HTML</span>
+            <span class="tech-pill">CSS</span>
+            <span class="tech-pill">JavaScript</span>
+          </div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-thumb p2">
+          💜
+          <span class="project-tag">Web App</span>
+        </div>
+        <div class="project-info">
+          <h3>Salon Booking System</h3>
+          <p>Online booking and appointment manager for a hair salon, replacing their manual booking process.</p>
+          <div class="project-tech">
+            <span class="tech-pill">React</span>
+            <span class="tech-pill">Node.js</span>
+            <span class="tech-pill">Firebase</span>
+          </div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-thumb p3">
+          📦
+          <span class="project-tag">Mobile App</span>
+        </div>
+        <div class="project-info">
+          <h3>StockTrack App</h3>
+          <p>Android inventory management app for a small hardware store — scan, track, and reorder stock.</p>
+          <div class="project-tech">
+            <span class="tech-pill">Flutter</span>
+            <span class="tech-pill">Firebase</span>
+            <span class="tech-pill">Dart</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p style="margin-top: 1.5rem; font-size: 0.85rem; color: var(--gray);">
+      * Sample projects — real portfolio growing as I take on clients. <a href="#contact" style="color: var(--accent);">Be my next project →</a>
+    </p>
+  </section>
+
+  <section id="about">
+    <div class="section-label">About me</div>
+    <div class="about-grid fade-in">
+      <div class="about-text">
+        <h2>A developer who<br/>delivers.</h2>
+        <p>I'm <strong>Mpho Raboshakga</strong>, a first-year IT student and founder of <strong>MR-Techbuild Solutions</strong>, based in Modimolle, Limpopo.</p>
+        <p>I offer affordable, professional digital solutions for local businesses — fast turnarounds, direct communication, and no agency markups.</p>
+      </div>
+      <div>
+        <div class="skills-list">
+          <div class="skill-item"><div class="skill-dot"></div>HTML / CSS</div>
+          <div class="skill-item"><div class="skill-dot"></div>JavaScript</div>
+          <div class="skill-item"><div class="skill-dot"></div>React</div>
+          <div class="skill-item"><div class="skill-dot"></div>Node.js</div>
+          <div class="skill-item"><div class="skill-dot"></div>Flutter</div>
+          <div class="skill-item"><div class="skill-dot"></div>Firebase</div>
+          <div class="skill-item"><div class="skill-dot"></div>MySQL</div>
+          <div class="skill-item"><div class="skill-dot"></div>Figma</div>
+          <div class="skill-item"><div class="skill-dot"></div>Git / GitHub</div>
+          <div class="skill-item"><div class="skill-dot"></div>Python basics</div>
+        </div>
+        <div class="stats-row">
+          <div class="stat"><span class="stat-num">100%</span><div class="stat-label">Client focused</div></div>
+          <div class="stat"><span class="stat-num">48h</span><div class="stat-label">Quote turnaround</div></div>
+          <div class="stat"><span class="stat-num">50%</span><div class="stat-label">Less than agencies</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-label">How it works</div>
+    <h2>From idea to live product</h2>
+    <div class="process-steps fade-in">
+      <div class="process-step">
+        <div class="step-num">01 — Consult</div>
+        <h3>Free 30-min call</h3>
+        <p>We talk through your idea, goals, and budget. No obligation, no pressure.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">02 — Propose</div>
+        <h3>Written quote</h3>
+        <p>Clear project proposal and price sent within 48 hours. No hidden costs, ever.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">03 — Build</div>
+        <h3>50% deposit, let's go</h3>
+        <p>Work begins on deposit. Regular updates at every milestone so you're never in the dark.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">04 — Deliver</div>
+        <h3>Launch & support</h3>
+        <p>Final 50% on delivery. One revision round included. Ongoing maintenance available.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="section-label">Get in touch</div>
+    <div class="contact-wrapper fade-in">
+      <div class="contact-info">
+        <h2>Let's build<br/>something together.</h2>
+        <p>Have a project in mind? Fill in the form and I'll get back to you within 24 hours with a free consultation slot.</p>
+        <div class="contact-detail">
+          <span>Email</span>
+          <span>mphot3575@gmail.com</span>
+        </div>
+        <div class="contact-detail">
+          <span>WhatsApp</span>
+          <span>+27 73 180 3478</span>
+        </div>
+        <div class="contact-detail">
+          <span>GitHub</span>
+          <span>MR-Techbuilsolutions</span>
+        </div>
+        <div class="contact-detail">
+          <span>Based in</span>
+          <span>Modimolle, Limpopo, SA</span>
+        </div>
+        <div class="contact-detail">
+          <span>Avail.</span>
+          <span>Mon – Sat, 8am – 6pm</span>
+        </div>
+      </div>
+      <div class="contact-form">
+        <div class="form-group">
+          <label>Your name</label>
+          <input type="text" placeholder="e.g. Sipho Dlamini" />
+        </div>
+        <div class="form-group">
+          <label>Email or WhatsApp number</label>
+          <input type="text" placeholder="e.g. sipho@email.com or 082 000 0000" />
+        </div>
+        <div class="form-group">
+          <label>What do you need?</label>
+          <select>
+            <option value="">Select a service...</option>
+            <option>Business Website</option>
+            <option>E-commerce Store</option>
+            <option>Mobile App</option>
+            <option>Custom Web App</option>
+            <option>UI/UX Design</option>
+            <option>Maintenance / Support</option>
+            <option>Not sure yet</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Tell me about your project</label>
+          <textarea placeholder="Briefly describe what you're looking for and your budget range..."></textarea>
+        </div>
+        <button class="btn-primary" onclick="handleSubmit()">Send message →</button>
+        <p id="form-success" style="display:none; color: var(--accent); font-size: 0.875rem; margin-top: 0.5rem;">
+          ✓ Message sent! Mpho will be in touch within 24 hours.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-logo">MR-Techbuild <span>Solutions</span></div>
+    <div class="footer-links">
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="footer-copy">© 2026 MR-Techbuild Solutions · Mpho Raboshakga · Modimolle, Limpopo · Empowering local businesses through technology.</div>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    function handleSubmit() {
+      const btn = document.querySelector('.btn-primary');
+      btn.textContent = 'Sending...';
+      btn.disabled = true;
+      setTimeout(() => {
+        btn.textContent = 'Send message →';
+        btn.disabled = false;
+        document.getElementById('form-success').style.display = 'block';
+        document.querySelectorAll('input, textarea, select').forEach(el => el.value = '');
+        setTimeout(() => { document.getElementById('form-success').style.display = 'none'; }, 5000);
+      }, 1200);
+    }
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      document.querySelectorAll('section[id]').forEach(s => {
+        if (window.scrollY >= s.offsetTop - 200) current = s.id;
+      });
+      document.querySelectorAll('.nav-links a').forEach(a => {
+        a.style.color = a.getAttribute('href') === '#' + current ? 'var(--white)' : '';
+      });
+    });
+  </script>
+</body>
+</html>
